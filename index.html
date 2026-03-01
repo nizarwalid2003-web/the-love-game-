@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Jannat's Love Game 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Comic Sans MS', cursive;
+  background: #ffc0cb;
+  text-align: center;
+  color: white;
+}
+
+/* Title */
+h1 {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  font-size: 2.5em;
+}
+
+/* Falling hearts */
+.heart {
+  position: absolute;
+  color: white;
+  cursor: pointer;
+  animation: fall linear;
+}
+
+@keyframes fall {
+  from { top: -50px; }
+  to { top: 100vh; }
+}
+
+/* Question */
+#question {
+  position: absolute;
+  top: 35%;
+  width: 100%;
+  display: none;
+}
+
+.btn {
+  padding: 15px 25px;
+  font-size: 1.5em;
+  border: none;
+  border-radius: 10px;
+  margin: 20px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: white;
+  color: #ff4d6d;
+  position: absolute;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>💖 Catch the Hearts, Jannat! 💖</h1>
+
+<div id="question">
+  <h2>Will you be my Valentine? 💍</h2>
+  <button class="btn yes" onclick="yesLove()">YES 💖</button>
+  <button class="btn no" id="noBtn">NO 😢</button>
+</div>
+
+<script>
+
+let messages = [
+"You make my world brighter 💖","I fall for you every day 😘","You're my happiness 💕",
+"Your smile is everything 😊","You're my dream ✨","I love you so much ❤️",
+"You are my sunshine ☀️","My heart is yours 💗","You complete me 💖",
+"You're my forever 💞","I adore you 😍","You're my queen 👑",
+"You are perfect 💕","I miss you always 😘","You're my love 💓",
+"Life is better with you 💖","You're my angel 😇","I choose you ❤️",
+"You are my heart 💗","You make me happy 💕","You're my world 🌍",
+"I love everything about you 💖","You're my baby 💞","Forever you ❤️","Always us 💘"
+];
+
+let heartsCaught = 0;
+const totalHearts = 15;
+
+/* Create falling hearts */
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '❤';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = (20 + Math.random()*30) + 'px';
+  heart.style.animationDuration = (3 + Math.random()*3) + 's';
+  document.body.appendChild(heart);
+
+  heart.onclick = () => catchHeart(heart);
+
+  heart.addEventListener('animationend', () => {
+    heart.remove();
+    createHeart();
+  });
+}
+
+/* Catch heart */
+function catchHeart(heart) {
+  heartsCaught++;
+  heart.remove();
+
+  if (messages.length > 0) {
+    let i = Math.floor(Math.random() * messages.length);
+    alert(messages.splice(i,1)[0]);
+  }
+
+  if (heartsCaught >= totalHearts) {
+    showQuestion();
+  }
+}
+
+/* Show question */
+function showQuestion() {
+  document.querySelectorAll('.heart').forEach(h => h.remove());
+  document.getElementById("question").style.display = "block";
+}
+
+/* Runaway NO button */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+/* YES clicked -> Animated love message */
+function yesLove() {
+  document.body.innerHTML = `<div id="loveText"></div>`;
+
+  const text = "💖 Jannat, you are my heart, my happiness, my everything. I will always love you ❤";
+  let i = 0;
+
+  const style = document.createElement("style");
+  style.innerHTML = `
+    body {
+      background: #ffc0cb;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    #loveText {
+      position: absolute;
+      top: 40%;
+      width: 100%;
+      font-size: 2em;
+      color: white;
+      text-shadow: 0 0 10px white, 0 0 20px #ff4d6d;
+      font-family: 'Comic Sans MS', cursive;
+    }
+
+    .floatingHeart {
+      position: absolute;
+      color: white;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("loveText").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 50);
+    }
+  }
+
+  typeWriter();
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "floatingHeart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }, 300);
+}
+
+/* Start game */
+for (let i = 0; i < 15; i++) {
+  setTimeout(createHeart, i * 200);
+}
+setInterval(createHeart, 800);
+
+</script>
+
+</body>
+</html>
